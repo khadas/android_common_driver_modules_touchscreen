@@ -1901,6 +1901,8 @@ static int gtp_pm_resume(struct device *dev)
 static const struct dev_pm_ops gtp_pm_ops = {
 	.suspend = gtp_pm_suspend,
 	.resume	 = gtp_pm_resume,
+	.freeze = gtp_pm_suspend,
+	.restore = gtp_pm_resume,
 };
 
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
