@@ -1,20 +1,12 @@
-load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
 load("//common_drivers:amlogic_utils.bzl", "kernel_select")
 
-kernel_module(
+ddk_module(
     name = "gt9xx",
     srcs = glob(
-        ["**"],
-        exclude = [
-            "BUILD.bazel",
-            "**/*.bzl",
-            "**/*.mk",
-            "**/*.bp",
-        ],
+        ["**/*.c", "**/*.h"],
     ),
-    outs = [
-        "aml_gt9xx.ko",
-    ],
+    out = "aml_gt9xx.ko",
     kernel_build = kernel_select(),
     visibility = ["//visibility:public"],
 )
